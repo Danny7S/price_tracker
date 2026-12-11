@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'catalog.apps.CatalogConfig',
     'stores',
     'prices',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -135,3 +136,5 @@ MAILERS = {
 }
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+AUTH_USER_MODEL = 'accounts.CustomUser'
