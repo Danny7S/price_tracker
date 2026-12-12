@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <h1>User Profile</h1>
+
+        {% if profile_user.profile_image %}
+            <img src="{{ profile_user.profile_image.url }}"
+                 class="rounded-circle mb-3"
+                 width="150"
+                 height="150"
+                 style="object-fit: cover;"
+                 alt="Profile image">
+        {% endif %}
+
+        <p><strong>Username:</strong>
+            {{ profile_user.username }}
+        </p>
+
+        <p><strong>Email:</strong>
+            {{ profile_user.email }}
+        </p>
+
+        <p><strong>First Name:</strong>
+            {{ profile_user.first_name }}
+        </p>
+
+        <p><strong>Last Name:</strong>
+            {{ profile_user.last_name }}
+        </p>
+
+        <p><strong>City:</strong>
+            {{ profile_user.city }}
+        </p>
+
+        <p><strong>Member since:</strong>
+            {{ profile_user.date_joined|date:"d.m.Y" }}
+        </p>
+
+        <a href="{% url 'profile_edit' %}"
+           class="btn btn-primary">
+            Edit Profile
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}
