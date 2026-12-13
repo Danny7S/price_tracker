@@ -6,6 +6,9 @@ from django.views.generic import ListView, CreateView, UpdateView, DeleteView, D
 from django.urls import reverse_lazy
 from .models import Category, Product
 from django.db.models import Q
+from accounts.mixins import OwnerCreateMixin, OwnerRequiredMixin
+from django.contrib.auth.mixins import PermissionRequiredMixin
+from accounts.mixins import ProtectedDeleteMixin
 
 def home(request):
     categories = Category.objects.all()
@@ -19,23 +22,26 @@ class CategoryListView(ListView):
     template_name = 'catalog/category_list.html'
     context_object_name = 'categories'
 
-class CategoryCreateView(CreateView):
+class CategoryCreateView(PermissionRequiredMixin, CreateView):
     model = Category
     form_class = CategoryForm
     template_name = 'catalog/category_form.html'
     success_url = reverse_lazy('category_list')
+    permission_required = 'catalog.add_category'
 
 
-class CategoryEditView(UpdateView):
+class CategoryEditView(PermissionRequiredMixin, UpdateView):
     model = Category
     form_class = CategoryForm
     template_name = 'catalog/category_form.html'
     success_url = reverse_lazy('category_list')
+    permission_required = 'catalog.change_category'
 
-class CategoryDeleteView(DeleteView):
+class CategoryDeleteView(PermissionRequiredMixin, DeleteView):
     model = Category
     template_name = 'catalog/category_confirm_delete.html'
     success_url = reverse_lazy('category_list')
+    permission_required = 'catalog.delete_category'
 
 class ProductListView(ListView):
     model = Product
@@ -69,23 +75,25 @@ class ProductListView(ListView):
 
         return queryset
 
-
-class ProductCreateView(CreateView):
+class ProductCreateView(OwnerCreateMixin, CreateView):
     model = Product
     form_class = ProductForm
     template_name = 'catalog/product_form.html'
     success_url = reverse_lazy('product_list')
+    permission_required = 'catalog.add_product'
 
-class ProductEditView(UpdateView):
+class ProductEditView(OwnerRequiredMixin, UpdateView):
     model = Product
     form_class = ProductForm
     template_name = 'catalog/product_edit_form.html'
     success_url = reverse_lazy('product_list')
+    permission_required = 'catalog.change_product'
 
-class ProductDeleteView(DeleteView):
+class ProductDeleteView(ProtectedDeleteMixin, OwnerRequiredMixin, DeleteView):
     model = Product
     template_name = 'catalog/product_delete_form.html'
     success_url = reverse_lazy('product_list')
+    permission_required = 'catalog.delete_product'
 
 class ProductDetailView(DetailView):
     model = Product

@@ -10,6 +10,11 @@
 
     <form method="post">
         {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
 
         <button type="submit" class="btn btn-danger">Yes, Delete</button>
         <a href="{% url 'store_list' %}" class="btn btn-secondary">Cancel</a>
