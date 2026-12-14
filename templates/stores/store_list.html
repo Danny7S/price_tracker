@@ -6,9 +6,12 @@
 {% block content %}
     <h1 class="mb-3">Stores</h1>
 
-    <a href="{% url 'store_create' %}" class="btn btn-primary mb-3">
-        Add Store
-    </a>
+    {% if perms.stores.add_store %}
+        <a href="{% url 'store_create' %}"
+            class="btn btn-primary mb-3">
+            Add Store
+        </a>
+    {% endif %}
 
     <table class="table table-bordered">
         <thead>
@@ -26,11 +29,23 @@
                     <td>{{ store.address }}</td>
                     <td>{{ store.description }}</td>
                     <td>
-                        <a href="{% url 'store_edit' store.pk %}"
-                           class="btn btn-sm btn-primary">Edit</a>
+                        {% if store.owner_id == user.id or user.is_superuser %}
 
-                        <a href="{% url 'store_delete' store.pk %}"
-                           class="btn btn-sm btn-danger">Delete</a>
+                            {% if perms.stores.change_store %}
+                                <a href="{% url 'store_edit' store.pk %}"
+                                    class="btn btn-sm btn-primary">
+                                    Edit
+                                </a>
+                            {% endif %}
+
+                            {% if perms.stores.delete_store %}
+                                <a href="{% url 'store_delete' store.pk %}"
+                                    class="btn btn-sm btn-danger">
+                                    Delete
+                                </a>
+                            {% endif %}
+
+                        {% endif %}
                     </td>
                 </tr>
             {% empty %}

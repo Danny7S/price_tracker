@@ -6,9 +6,12 @@
 {% block content %}
     <h1 class="mb-3">Product Prices</h1>
 
-    <a href="{% url 'price_create' %}" class="btn btn-primary mb-3">
-        Add Price
-    </a>
+    {% if perms.prices.add_storeprice %}
+        <a href="{% url 'price_create' %}"
+            class="btn btn-primary mb-3">
+            Add Price
+        </a>
+    {% endif %}
 
     <table class="table table-bordered">
         <thead>
@@ -26,11 +29,22 @@
                     <td>{{ item.store.name }}</td>
                     <td>{{ item.price }} €</td>
                     <td>
-                        <a href="{% url 'price_edit' item.pk %}"
-                           class="btn btn-sm btn-primary">Edit</a>
+                        {% if item.owner_id == user.id or user.is_superuser %}
 
-                        <a href="{% url 'price_delete' item.pk %}"
-                           class="btn btn-sm btn-danger">Delete</a>
+                            {% if perms.prices.change_storeprice %}
+                                <a href="{% url 'price_edit' item.pk %}"
+                                    class="btn btn-sm btn-primary">
+                                    Edit
+                                    </a>
+                            {% endif %}
+
+                            {% if perms.prices.delete_storeprice %}
+                                <a href="{% url 'price_delete' item.pk %}"
+                                    class="btn btn-sm btn-danger">
+                                    Delete
+                                </a>
+                            {% endif %}
+                        {% endif %}
                     </td>
                 </tr>
             {% empty %}
