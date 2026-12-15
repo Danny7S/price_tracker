@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}My Watchlists{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>My Watchlists</h1>
+
+    <a href="{% url 'watchlist_create' %}"
+       class="btn btn-primary">
+        Create Watchlist
+    </a>
+</div>
+
+{% for watchlist in watchlists %}
+
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+
+            <h4>{{ watchlist.name }}</h4>
+
+            <p class="text-muted">
+                Created: {{ watchlist.created_at|date:"d.m.Y" }}
+            </p>
+
+            <ul class="list-group mb-3">
+
+                {% for product in watchlist.products.all %}
+
+                    <li class="list-group-item">
+                        <a href="{% url 'product_detail' product.pk %}">
+                            {{ product.name }}
+                        </a>
+                    </li>
+
+                {% empty %}
+
+                    <li class="list-group-item">
+                        No products in this watchlist.
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+            <a href="{% url 'watchlist_edit' watchlist.pk %}"
+               class="btn btn-primary">
+                Edit
+            </a>
+
+            <a href="{% url 'watchlist_delete' watchlist.pk %}"
+               class="btn btn-danger">
+                Delete
+            </a>
+
+        </div>
+    </div>
+
+{% empty %}
+
+    <p>You do not have any watchlists yet.</p>
+
+{% endfor %}
+
+{% endblock %}

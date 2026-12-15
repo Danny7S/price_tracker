@@ -28,6 +28,7 @@ urlpatterns = [
     path('', include('stores.urls')),
     path('', include('prices.urls')),
     path('accounts/', include('accounts.urls')),
+    path('watchlist/', include('watchlist.urls')),
 
 
 ]

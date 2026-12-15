@@ -32,6 +32,11 @@
 
             {% if user.is_authenticated %}
 
+
+                <a class="nav-link text-white"
+                    href="{% url 'watchlist_list' %}">
+                    My Watchlists
+                </a>
                 <a class="nav-link text-white"
                    href="{% url 'profile' %}">
                     {{ user.username }}

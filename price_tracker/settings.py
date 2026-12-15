@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'stores',
     'prices',
     'accounts',
+    'watchlist',
 ]
 
 MIDDLEWARE = [
