@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Price Alerts{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Price Alerts</h1>
+
+    {% if perms.alerts.add_pricealert %}
+        <a href="{% url 'alert_create' %}" class="btn btn-primary">
+            Create Alert
+        </a>
+    {% endif %}
+</div>
+
+{% for alert in alerts %}
+
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+
+            <h4>{{ alert.product.name }}</h4>
+
+            <p>Target price: {{ alert.target_price }}</p>
+
+            <p>Created: {{ alert.created_at|date:"d.m.Y" }}</p>
+
+            {% if alert.is_triggered %}
+                <p class="text-success">Target price reached!</p>
+            {% else %}
+                <p class="text-warning">Waiting for price drop</p>
+            {% endif %}
+
+            {% if perms.alerts.change_pricealert %}
+                <a href="{% url 'alert_edit' alert.pk %}"
+                   class="btn btn-primary">
+                    Edit
+                </a>
+            {% endif %}
+
+            {% if perms.alerts.delete_pricealert %}
+                <a href="{% url 'alert_delete' alert.pk %}"
+                   class="btn btn-danger">
+                    Delete
+                </a>
+            {% endif %}
+
+        </div>
+    </div>
+
+{% empty %}
+
+    <p>You do not have any price alerts yet.</p>
+
+{% endfor %}
+
+{% endblock %}

@@ -37,6 +37,14 @@
                     href="{% url 'watchlist_list' %}">
                     My Watchlists
                 </a>
+
+                {% if perms.alerts.view_pricealert %}
+                    <a class="nav-link text-white"
+                    href="{% url 'alert_list' %}">
+                    My Alerts
+                    </a>
+                {% endif %}
+
                 <a class="nav-link text-white"
                    href="{% url 'profile' %}">
                     {{ user.username }}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Alert{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+
+    <div class="card-header bg-danger text-white">
+        <h3>Delete Alert</h3>
+    </div>
+
+    <div class="card-body">
+
+        <p>
+            Are you sure you want to delete the alert for
+            "{{ object.product.name }}"?
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-danger">
+                Yes, Delete
+            </button>
+
+            <a href="{% url 'alert_list' %}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

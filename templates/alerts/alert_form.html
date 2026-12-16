@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Alert{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        {% if object %}
+            <h1>Edit Alert</h1>
+        {% else %}
+            <h1>Create Alert</h1>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn btn-primary">
+                Save
+            </button>
+
+            <a href="{% url 'alert_list' %}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

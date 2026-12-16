@@ -103,18 +103,21 @@
                             View Details
                         </a>
 
-                        {% if perms.catalog.change_category %}
-                            <a href="{% url 'category_edit' category.pk %}"
-                                class="btn btn-sm btn-primary">
-                                Edit
+                        {% if user.is_superuser or product.owner_id == user.pk %}
+                            {% if perms.catalog.change_product %}
+                            <a href="{% url 'product_edit' product.pk %}"
+                            class="btn btn-sm btn-primary">
+                            Edit
                             </a>
-                        {% endif %}
+                            {% endif %}
 
-                        {% if perms.catalog.delete_category %}
-                            <a href="{% url 'category_delete' category.pk %}"
+                            {% if perms.catalog.delete_product %}
+                                <a href="{% url 'product_delete' product.pk %}"
                                 class="btn btn-sm btn-danger">
                                 Delete
-                            </a>
+                                </a>
+                            {% endif %}
+
                         {% endif %}
                     </div>
 

@@ -53,6 +53,13 @@ class Command(BaseCommand):
                 )
             )
 
+        alert_permissions = Permission.objects.filter(
+            content_type__app_label='alerts',
+            content_type__model='pricealert',
+        )
+        customer_permissions.extend(alert_permissions)
+        contributor_permissions.extend(alert_permissions)
+
         customer.permissions.set(customer_permissions)
         contributor.permissions.set(contributor_permissions)
 
