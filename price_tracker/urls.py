@@ -30,6 +30,7 @@ urlpatterns = [
     path('accounts/', include('accounts.urls')),
     path('watchlist/', include('watchlist.urls')),
     path('alerts/', include('alerts.urls')),
+    path('api/', include('api.urls')),
 
 ]
 

@@ -1,6 +1,6 @@
 
 {% extends 'base.html' %}
-
+{% load price_tags %}
 {% block title %}{{ product.name }} - Price Tracker{% endblock %}
 
 {% block content %}
@@ -30,7 +30,7 @@
                 <tr>
                     <td>{{ item.store.name }}</td>
                     <td>
-                        {{ item.price }} €
+                        {{ item.price|price_eur }}
 
                         {% if forloop.first %}
                             <span class="badge bg-success">Lowest Price</span>

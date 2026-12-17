@@ -7,7 +7,7 @@ from django.views.generic import CreateView, DetailView, UpdateView
 from django.urls import reverse_lazy
 
 from .models import CustomUser
-from .forms import CustomUserCreationForm, CustomUserEditForm
+from .forms import CustomUserCreationForm, CustomUserEditForm, CustomLoginForm
 
 from django.contrib.auth.models import Group
 from django.db import transaction
@@ -31,6 +31,7 @@ class RegisterView(CreateView):
 
 class UserLoginView(LoginView):
     template_name = 'accounts/login.html'
+    authentication_form = CustomLoginForm
 
 
 class UserLogoutView(LogoutView):

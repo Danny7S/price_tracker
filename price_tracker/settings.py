@@ -43,6 +43,8 @@ INSTALLED_APPS = [
     'accounts',
     'watchlist',
     'alerts',
+    'rest_framework',
+    'api',
 ]
 
 MIDDLEWARE = [

@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 
+{% load price_tags %}
+
 {% block title %}Price Alerts{% endblock %}
 
 {% block content %}
@@ -7,11 +9,19 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h1>Price Alerts</h1>
 
-    {% if perms.alerts.add_pricealert %}
-        <a href="{% url 'alert_create' %}" class="btn btn-primary">
-            Create Alert
+    <div>
+        <a href="{% url 'api_alerts' %}"
+           class="btn btn-outline-secondary">
+            View Alerts API
         </a>
-    {% endif %}
+
+        {% if perms.alerts.add_pricealert %}
+            <a href="{% url 'alert_create' %}"
+               class="btn btn-primary">
+                Create Alert
+            </a>
+        {% endif %}
+    </div>
 </div>
 
 {% for alert in alerts %}
@@ -21,14 +31,22 @@
 
             <h4>{{ alert.product.name }}</h4>
 
-            <p>Target price: {{ alert.target_price }}</p>
+            <p>
+                Target price: {{ alert.target_price|price_eur }}
+            </p>
 
-            <p>Created: {{ alert.created_at|date:"d.m.Y" }}</p>
+            <p>
+                Created: {{ alert.created_at|date:"d.m.Y" }}
+            </p>
 
             {% if alert.is_triggered %}
-                <p class="text-success">Target price reached!</p>
+                <p class="text-success">
+                    {% alert_status alert.is_triggered %}
+                </p>
             {% else %}
-                <p class="text-warning">Waiting for price drop</p>
+                <p class="text-warning">
+                    {% alert_status alert.is_triggered %}
+                </p>
             {% endif %}
 
             {% if perms.alerts.change_pricealert %}
