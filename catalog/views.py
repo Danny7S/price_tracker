@@ -56,6 +56,11 @@ class ProductListView(ListView):
         sorting = self.request.GET.get('sort')
 
         if category_id:
+            try:
+                category_id = int(category_id)
+            except ValueError:
+                return queryset.none()
+
             queryset = queryset.filter(category__id=category_id)
 
         if search:

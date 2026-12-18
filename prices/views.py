@@ -15,6 +15,22 @@ class StorePriceListView(ListView):
     template_name = 'prices/price_list.html'
     context_object_name = 'prices'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user = self.request.user
+
+        can_manage = (
+            user.has_perm('prices.change_storeprice') or
+            user.has_perm('prices.delete_storeprice')
+        )
+
+        context['show_actions'] = can_manage and (
+            self.object_list.exists()
+            if user.is_superuser
+            else self.object_list.filter(owner_id=user.pk).exists()
+        )
+
+        return context
 class StorePriceCreateView(OwnerCreateMixin,CreateView):
     model = StorePrice
     form_class = StorePriceForm

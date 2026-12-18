@@ -19,4 +19,5 @@ class StorePrice(models.Model):
     )
 
     def __str__(self):
-        return f"{self.product.name} -> {self.store.name} - {self.price}lv." # Да си припомним една легенда
+        def __str__(self):
+            return f"{self.product.name} -> {self.store.name} - {self.price} €"

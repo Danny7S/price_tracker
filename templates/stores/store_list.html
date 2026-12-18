@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block title %}Stores - Price Tracker{% endblock %}
@@ -8,7 +7,7 @@
 
     {% if perms.stores.add_store %}
         <a href="{% url 'store_create' %}"
-            class="btn btn-primary mb-3">
+           class="btn btn-primary mb-3">
             Add Store
         </a>
     {% endif %}
@@ -19,38 +18,47 @@
                 <th>Name</th>
                 <th>Address</th>
                 <th>Description</th>
-                <th>Actions</th>
+
+                {% if show_actions %}
+                    <th>Actions</th>
+                {% endif %}
             </tr>
         </thead>
+
         <tbody>
             {% for store in stores %}
                 <tr>
                     <td>{{ store.name }}</td>
                     <td>{{ store.address }}</td>
                     <td>{{ store.description }}</td>
-                    <td>
-                        {% if store.owner_id == user.id or user.is_superuser %}
 
-                            {% if perms.stores.change_store %}
-                                <a href="{% url 'store_edit' store.pk %}"
-                                    class="btn btn-sm btn-primary">
-                                    Edit
-                                </a>
+                    {% if show_actions %}
+                        <td>
+                            {% if store.owner_id == user.id or user.is_superuser %}
+
+                                {% if perms.stores.change_store %}
+                                    <a href="{% url 'store_edit' store.pk %}"
+                                       class="btn btn-sm btn-primary">
+                                        Edit
+                                    </a>
+                                {% endif %}
+
+                                {% if perms.stores.delete_store %}
+                                    <a href="{% url 'store_delete' store.pk %}"
+                                       class="btn btn-sm btn-danger">
+                                        Delete
+                                    </a>
+                                {% endif %}
+
                             {% endif %}
-
-                            {% if perms.stores.delete_store %}
-                                <a href="{% url 'store_delete' store.pk %}"
-                                    class="btn btn-sm btn-danger">
-                                    Delete
-                                </a>
-                            {% endif %}
-
-                        {% endif %}
-                    </td>
+                        </td>
+                    {% endif %}
                 </tr>
             {% empty %}
                 <tr>
-                    <td colspan="4">No stores available.</td>
+                    <td colspan="{% if show_actions %}4{% else %}3{% endif %}">
+                        No stores available.
+                    </td>
                 </tr>
             {% endfor %}
         </tbody>
