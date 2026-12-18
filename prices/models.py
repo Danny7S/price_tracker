@@ -19,5 +19,4 @@ class StorePrice(models.Model):
     )
 
     def __str__(self):
-        def __str__(self):
             return f"{self.product.name} -> {self.store.name} - {self.price} €"
