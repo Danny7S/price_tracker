@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block title %}Categories - Price Tracker{% endblock %}
@@ -6,34 +5,54 @@
 {% block content %}
     <h1 class="mb-3">Categories</h1>
 
-    <a href="{% url 'category_create' %}" class="btn btn-primary mb-3">
-        Add Category
-    </a>
+    {% if perms.catalog.add_category %}
+        <a href="{% url 'category_create' %}"
+           class="btn btn-primary mb-3">
+            Add Category
+        </a>
+    {% endif %}
 
     <table class="table table-bordered">
         <thead>
             <tr>
                 <th>Name</th>
                 <th>Description</th>
-                <th>Actions</th>
+
+                {% if perms.catalog.change_category or perms.catalog.delete_category %}
+                    <th>Actions</th>
+                {% endif %}
             </tr>
         </thead>
+
         <tbody>
             {% for category in categories %}
                 <tr>
                     <td>{{ category.name }}</td>
                     <td>{{ category.description }}</td>
-                    <td>
-                        <a href="{% url 'category_edit' category.pk %}"
-                           class="btn btn-sm btn-primary">Edit</a>
 
-                        <a href="{% url 'category_delete' category.pk %}"
-                           class="btn btn-sm btn-danger">Delete</a>
-                    </td>
+                    {% if perms.catalog.change_category or perms.catalog.delete_category %}
+                        <td>
+                            {% if perms.catalog.change_category %}
+                                <a href="{% url 'category_edit' category.pk %}"
+                                   class="btn btn-sm btn-primary">
+                                    Edit
+                                </a>
+                            {% endif %}
+
+                            {% if perms.catalog.delete_category %}
+                                <a href="{% url 'category_delete' category.pk %}"
+                                   class="btn btn-sm btn-danger">
+                                    Delete
+                                </a>
+                            {% endif %}
+                        </td>
+                    {% endif %}
                 </tr>
             {% empty %}
                 <tr>
-                    <td colspan="3">No categories available.</td>
+                    <td colspan="{% if perms.catalog.change_category or perms.catalog.delete_category %}3{% else %}2{% endif %}">
+                        No categories available.
+                    </td>
                 </tr>
             {% endfor %}
         </tbody>
