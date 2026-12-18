@@ -1,3 +1,7 @@
+## Live Application
+
+https://danielsl.eu.pythonanywhere.com/
+
 # Price Tracker
 
 Price Tracker is a Django web application that allows users
